@@ -1,0 +1,14 @@
+#version 460
+layout(local_size_x = 8, local_size_y = 8) in;
+layout(binding = 0) uniform sampler2D depthTex;
+layout(binding = 1, std430) buffer Verts { vec4 v[]; } verts;
+void main() {
+    ivec2 g = ivec2(gl_GlobalInvocationID.xy);
+    ivec2 nv = ivec2(pc.g.yz);
+    if (g.x >= nv.x || g.y >= nv.y) return;
+    ivec2 rs = ivec2(pc.a.xy);
+    ivec2 px = min(g * int(pc.g.x), rs - 1);
+    float d = texelFetch(depthTex, px, 0).r;
+    vec3 p = isSky(d) ? vec3(uintBitsToFloat(0x7fc00000u)) : worldAt((vec2(px) + 0.5) / pc.a.xy, d);
+    verts.v[g.y * nv.x + g.x] = vec4(p, 1.0);
+}

@@ -1,0 +1,316 @@
+# Statics the render-thread check (LARECOMP_RENDER_THREAD_CHECK=2, sshd/tools/rthr_check.py) lists as written by the game thread and that were
+# looked at: <name> # <why the draw path / the Vulkan half of present does not read it, or why reading it is safe>. One name per line.
+# A NEW name in the tool's list that is not here is a finding until it is paired (RTHR_SHARE_CTOR) or added here with a reason.
+# Made from a Quest 3 run (Skyloft plaza, co-op pose loopback).
+
+g_params2                                    # coop/coop_avatar.c: coop/coop_avatar.c runs on the game thread only (not on the draw path)
+q_trace.n                                    # coop/coop_avatar.c: coop/coop_avatar.c runs on the game thread only (not on the draw path)
+rt_coop_avatar_tick.diag                     # coop/coop_avatar.c: coop/coop_avatar.c runs on the game thread only (not on the draw path)
+rt_coop_avatar_tick.from_frame               # coop/coop_avatar.c: coop/coop_avatar.c runs on the game thread only (not on the draw path)
+rt_coop_avatar_tick.mesh_mode                # coop/coop_avatar.c: coop/coop_avatar.c runs on the game thread only (not on the draw path)
+rt_coop_avatar_tick.on                       # coop/coop_avatar.c: coop/coop_avatar.c runs on the game thread only (not on the draw path)
+g_hit_n                                      # coop/coop_boss.c: coop/coop_boss.c runs on the game thread only (not on the draw path)
+g_frame                                      # coop/coop_enemy.c: coop/coop_enemy.c runs on the game thread only (not on the draw path)
+g_in_scope                                   # coop/coop_enemy.c: coop/coop_enemy.c runs on the game thread only (not on the draw path)
+g_partner                                    # coop/coop_enemy.c: coop/coop_enemy.c runs on the game thread only (not on the draw path)
+g_stage                                      # coop/coop_enemy.c: coop/coop_enemy.c runs on the game thread only (not on the draw path)
+g_type_on                                    # coop/coop_enemy.c: coop/coop_enemy.c runs on the game thread only (not on the draw path)
+coop_wheel_test_input.a_until                # coop/coop_flags.c: coop/coop_flags.c runs on the game thread only (not on the draw path)
+coop_wheel_test_input.on                     # coop/coop_flags.c: coop/coop_flags.c runs on the game thread only (not on the draw path)
+g_confirm_req                                # coop/coop_flags.c: coop/coop_flags.c runs on the game thread only (not on the draw path)
+g_logged                                     # coop/coop_flags.c: coop/coop_flags.c runs on the game thread only (not on the draw path)
+g_n_test_grants                              # coop/coop_flags.c: coop/coop_flags.c runs on the game thread only (not on the draw path)
+g_snap                                       # coop/coop_flags.c: coop/coop_flags.c runs on the game thread only (not on the draw path)
+g_sync                                       # coop/coop_flags.c: coop/coop_flags.c runs on the game thread only (not on the draw path)
+g_test_frame0                                # coop/coop_flags.c: coop/coop_flags.c runs on the game thread only (not on the draw path)
+g_title                                      # coop/coop_flags.c: coop/coop_flags.c runs on the game thread only (not on the draw path)
+snap_pump.w                                  # coop/coop_flags.c: coop/coop_flags.c runs on the game thread only (not on the draw path)
+g_entered                                    # coop/coop_miniroom.c: coop/coop_miniroom.c runs on the game thread only (not on the draw path)
+budget_kbit.b                                # coop/coop_pose.c: game-thread function static in coop/coop_pose.c (not read by the draw path)
+build_pose.cid                               # coop/coop_pose.c: game-thread function static in coop/coop_pose.c (not read by the draw path)
+build_pose.cls_key                           # coop/coop_pose.c: game-thread function static in coop/coop_pose.c (not read by the draw path)
+build_pose.cls_rep                           # coop/coop_pose.c: game-thread function static in coop/coop_pose.c (not read by the draw path)
+build_pose.dense_of                          # coop/coop_pose.c: game-thread function static in coop/coop_pose.c (not read by the draw path)
+build_pose.dense_stamp                       # coop/coop_pose.c: game-thread function static in coop/coop_pose.c (not read by the draw path)
+build_pose.val_cls                           # coop/coop_pose.c: game-thread function static in coop/coop_pose.c (not read by the draw path)
+build_pose.val_tab                           # coop/coop_pose.c: game-thread function static in coop/coop_pose.c (not read by the draw path)
+coop_pose_receive.app_dt                     # coop/coop_pose.c: game-thread function static in coop/coop_pose.c (not read by the draw path)
+coop_pose_receive.app_q                      # coop/coop_pose.c: game-thread function static in coop/coop_pose.c (not read by the draw path)
+coop_pose_receive.cur                        # coop/coop_pose.c: game-thread function static in coop/coop_pose.c (not read by the draw path)
+coop_pose_receive.in                         # coop/coop_pose.c: game-thread function static in coop/coop_pose.c (not read by the draw path)
+encode.app_dt                                # coop/coop_pose.c: game-thread function static in coop/coop_pose.c (not read by the draw path)
+encode.app_q                                 # coop/coop_pose.c: game-thread function static in coop/coop_pose.c (not read by the draw path)
+encode.code                                  # coop/coop_pose.c: game-thread function static in coop/coop_pose.c (not read by the draw path)
+encode.dead0                                 # coop/coop_pose.c: game-thread function static in coop/coop_pose.c (not read by the draw path)
+encode.state                                 # coop/coop_pose.c: game-thread function static in coop/coop_pose.c (not read by the draw path)
+g_last_rx_ms                                 # coop/coop_pose.c: game-thread function static in coop/coop_pose.c (not read by the draw path)
+g_lcost                                      # coop/coop_pose.c: game-thread function static in coop/coop_pose.c (not read by the draw path)
+g_lown                                       # coop/coop_pose.c: game-thread function static in coop/coop_pose.c (not read by the draw path)
+g_npmaps                                     # coop/coop_pose.c: game-thread function static in coop/coop_pose.c (not read by the draw path)
+g_pmaps                                      # coop/coop_pose.c: game-thread function static in coop/coop_pose.c (not read by the draw path)
+g_ready                                      # coop/coop_pose.c: under g_lock (coop_pose.c)
+g_ready_raw                                  # coop/coop_pose.c: under g_lock
+g_ring                                       # coop/coop_pose.c: under g_lock
+g_ring_n                                     # coop/coop_pose.c: under g_lock
+g_ring_time                                  # coop/coop_pose.c: under g_lock
+g_rx_layout                                  # coop/coop_pose.c: under g_lock
+g_rxh                                        # coop/coop_pose.c: game-thread function static in coop/coop_pose.c (not read by the draw path)
+g_stats                                      # coop/coop_pose.c: statistics
+g_txh                                        # coop/coop_pose.c: game-thread function static in coop/coop_pose.c (not read by the draw path)
+g_txs                                        # coop/coop_pose.c: game-thread function static in coop/coop_pose.c (not read by the draw path)
+g_why_abs                                    # coop/coop_pose.c: game-thread function static in coop/coop_pose.c (not read by the draw path)
+g_win_ms                                     # coop/coop_pose.c: game-thread function static in coop/coop_pose.c (not read by the draw path)
+g_world                                      # coop/coop_pose.c: world id: written at the per-present co-op frame (game thread), read by the capture under g_lock
+coop_pose_default_tint.t                     # coop/coop_pose_net.c: coop/coop_pose_net.c runs on the game thread only (not on the draw path)
+coop_pose_net_frame.hz                       # coop/coop_pose_net.c: coop/coop_pose_net.c runs on the game thread only (not on the draw path)
+coop_pose_net_frame.last_world_ms            # coop/coop_pose_net.c: coop/coop_pose_net.c runs on the game thread only (not on the draw path)
+coop_pose_net_frame.log_s                    # coop/coop_pose_net.c: coop/coop_pose_net.c runs on the game thread only (not on the draw path)
+coop_pose_net_frame.msg                      # coop/coop_pose_net.c: coop/coop_pose_net.c runs on the game thread only (not on the draw path)
+coop_pose_net_frame.next_send                # coop/coop_pose_net.c: coop/coop_pose_net.c runs on the game thread only (not on the draw path)
+coop_pose_net_frame.prev_info                # coop/coop_pose_net.c: coop/coop_pose_net.c runs on the game thread only (not on the draw path)
+g_loop                                       # coop/coop_pose_net.c: coop/coop_pose_net.c runs on the game thread only (not on the draw path)
+g_loop_on                                    # coop/coop_pose_net.c: coop/coop_pose_net.c runs on the game thread only (not on the draw path)
+g_env_done                                   # coop/coop_realm.c: coop/coop_realm.c runs on the game thread only (not on the draw path)
+g_mod                                        # coop/coop_skin.c: coop_skin model table, loaded once (first use on either thread: a race only at that first use)
+g_skin_force                                 # coop/coop_skin.c: set once from the env by a constructor
+coop_sshd_frame.last_head_ms                 # coop/coop_sshd.c: coop/coop_sshd.c runs on the game thread only (not on the draw path)
+coop_sshd_frame.last_pos                     # coop/coop_sshd.c: coop/coop_sshd.c runs on the game thread only (not on the draw path)
+coop_sshd_frame.last_pos_ms                  # coop/coop_sshd.c: coop/coop_sshd.c runs on the game thread only (not on the draw path)
+coop_sshd_frame.room                         # coop/coop_sshd.c: coop/coop_sshd.c runs on the game thread only (not on the draw path)
+coop_sshd_frame.stage                        # coop/coop_sshd.c: coop/coop_sshd.c runs on the game thread only (not on the draw path)
+g_down                                       # coop/coop_sshd.c: coop/coop_sshd.c runs on the game thread only (not on the draw path)
+g_host                                       # coop/coop_sshd.c: coop/coop_sshd.c runs on the game thread only (not on the draw path)
+g_inited                                     # coop/coop_sshd.c: coop/coop_sshd.c runs on the game thread only (not on the draw path)
+g_view                                       # coop/coop_sshd.c: coop/coop_sshd.c runs on the game thread only (not on the draw path)
+g_view_lock                                  # coop/coop_sshd.c: coop/coop_sshd.c runs on the game thread only (not on the draw path)
+stage_watch.cmp_ms                           # coop/coop_sshd.c: coop/coop_sshd.c runs on the game thread only (not on the draw path)
+coop_together_tick.tp                        # coop/coop_together.c: coop/coop_together.c runs on the game thread only (not on the draw path)
+g_dump_dir                                   # coop/coop_together.c: coop/coop_together.c runs on the game thread only (not on the draw path)
+g_env_modes                                  # coop/coop_together.c: coop/coop_together.c runs on the game thread only (not on the draw path)
+g_mode                                       # coop/coop_together.c: coop/coop_together.c runs on the game thread only (not on the draw path)
+g_tele_stage                                 # coop/coop_together.c: coop/coop_together.c runs on the game thread only (not on the draw path)
+g_tg                                         # coop/coop_together.c: coop/coop_together.c runs on the game thread only (not on the draw path)
+F                                            # coop/coop_world.c: coop/coop_world.c runs on the game thread only (not on the draw path)
+rt_partner_link_tick.on                      # coop/partner_link.c: game-thread function static in coop/partner_link.c (not read by the draw path)
+zskin_tint.t                                 # coop/zelda_skin.c: env cache
+autoload_script_frame.env_i_                 # hle/autoload.c: hle/autoload.c runs on the game thread only (not on the draw path)
+autoload_script_frame.env_i_.23              # hle/autoload.c: hle/autoload.c runs on the game thread only (not on the draw path)
+g_unit                                       # hle/heaps.c: hle/heaps.c runs on the game thread only (not on the draw path)
+heap_std_init.a_                             # hle/heaps.c: hle/heaps.c runs on the game thread only (not on the draw path)
+heap_std_init.env_i_                         # hle/heaps.c: hle/heaps.c runs on the game thread only (not on the draw path)
+g_pad_obj                                    # hle/input.c: hle/input.c runs on the game thread only (not on the draw path)
+hid_sixaxis_handles.told                     # hle/input.c: hle/input.c runs on the game thread only (not on the draw path)
+host_test_frame.bspec                        # hle/input.c: hle/input.c runs on the game thread only (not on the draw path)
+joydual                                      # hle/input.c: hle/input.c runs on the game thread only (not on the draw path)
+motion_test_tick.gestures                    # hle/input.c: hle/input.c runs on the game thread only (not on the draw path)
+mouse_frame_ns                               # hle/input.c: hle/input.c runs on the game thread only (not on the draw path)
+sampling                                     # hle/input.c: hle/input.c runs on the game thread only (not on the draw path)
+g_bad_pets                                   # hle/pets.c: hle/pets.c runs on the game thread only (not on the draw path)
+bloom_mode.spec                              # hle/postfx.c: env / settings cache, set once on first use
+g_have                                       # hle/postfx.c: postfx_tick (game thread) only
+g_orig                                       # hle/postfx.c: postfx_tick only
+g_set                                        # hle/postfx.c: postfx_tick only
+g_set_valid                                  # hle/postfx.c: postfx_tick only
+parse_windows.init                           # hle/postfx.c: postfx_tick only
+g_seen_vol                                   # hle/snd_mix.c: hle/snd_mix.c runs on the game thread only (not on the draw path)
+snd_apply.ls                                 # hle/snd_mix.c: hle/snd_mix.c runs on the game thread only (not on the draw path)
+snd_mix_boot.hooked                          # hle/snd_mix.c: hle/snd_mix.c runs on the game thread only (not on the draw path)
+snd_scan.at                                  # hle/snd_mix.c: hle/snd_mix.c runs on the game thread only (not on the draw path)
+wanted.env_v_                                # hle/snd_mix.c: hle/snd_mix.c runs on the game thread only (not on the draw path)
+wanted.env_v_.11                             # hle/snd_mix.c: hle/snd_mix.c runs on the game thread only (not on the draw path)
+wanted.env_v_.15                             # hle/snd_mix.c: hle/snd_mix.c runs on the game thread only (not on the draw path)
+wanted.env_v_.5                              # hle/snd_mix.c: hle/snd_mix.c runs on the game thread only (not on the draw path)
+wanted.env_v_.8                              # hle/snd_mix.c: hle/snd_mix.c runs on the game thread only (not on the draw path)
+g_in                                         # hle/souls.c: hle/souls.c runs on the game thread only (not on the draw path)
+mapped.ra                                    # hle/sound_list.c: hle/sound_list.c runs on the game thread only (not on the draw path)
+mapped.rs                                    # hle/sound_list.c: hle/sound_list.c runs on the game thread only (not on the draw path)
+g_fn_n                                       # hle/sword_probe.c: game-thread function static in hle/sword_probe.c (not read by the draw path)
+sword_drawn_live.down                        # hle/sword_probe.c: game-thread function static in hle/sword_probe.c (not read by the draw path)
+sword_probe_tick.gnext_ns                    # hle/sword_probe.c: game-thread function static in hle/sword_probe.c (not read by the draw path)
+g_native_window                              # hle/vi.c: hle/vi.c runs on the game thread only (not on the draw path)
+vsync_event                                  # hle/vi.c: hle/vi.c runs on the game thread only (not on the draw path)
+vsync_r                                      # hle/vi.c: hle/vi.c runs on the game thread only (not on the draw path)
+find_floats_tick.at                          # hle/warp.c: hle/warp.c runs on the game thread only (not on the draw path)
+ptrscan_tick.at                              # hle/warp.c: hle/warp.c runs on the game thread only (not on the draw path)
+warp_frame.env_i_                            # hle/warp.c: hle/warp.c runs on the game thread only (not on the draw path)
+warp_frame.env_i_.16                         # hle/warp.c: hle/warp.c runs on the game thread only (not on the draw path)
+warp_re_tick.wat                             # hle/warp.c: hle/warp.c runs on the game thread only (not on the draw path)
+warp_test.next                               # hle/warp.c: hle/warp.c runs on the game thread only (not on the draw path)
+room_crop.env_i_.16                          # hle/widescreen.c: env cache
+hd_cv                                        # nvn/custom_tex.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+hd_mu                                        # nvn/custom_tex.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+hd_ready_bytes                               # nvn/custom_tex.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+hd_tail                                      # nvn/custom_tex.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+maxwell_translate.annotate                   # nvn/maxwell/translate.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+bg_cv                                        # nvn/objects.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+depth_mode                                   # nvn/objects.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+hle_nvnSyncWait.flush                        # nvn/objects.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+cur_present                                  # nvn/render_thread.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+game_start_ns                                # nvn/render_thread.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+late_start                                   # nvn/render_thread.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+rthr_post.chk_mu                             # nvn/render_thread.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+rthr_post.n                                  # nvn/render_thread.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+st_depth_wait_ns                             # nvn/render_thread.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+st_game_frames                               # nvn/render_thread.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+st_snaps                                     # nvn/render_thread.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+up_taken                                     # nvn/render_thread.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+done_sem                                     # nvn/vulkan/device.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+g_fc                                         # nvn/vulkan/device.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+g_shot_crop                                  # nvn/vulkan/device.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+g_window_crop                                # nvn/vulkan/device.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+g_xr_used                                    # nvn/vulkan/device.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+sbs_xr                                       # nvn/vulkan/device.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+dlss_frame_begin.n                           # nvn/vulkan/dlss.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+backend_execute.sync_submit                  # nvn/vulkan/exec.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+blend_factor.warned                          # nvn/vulkan/exec.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+cq                                           # nvn/vulkan/exec.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+cq_calibrated                                # nvn/vulkan/exec.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+cum_wait                                     # nvn/vulkan/exec.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+jobs_cond                                    # nvn/vulkan/exec.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+pt_state                                     # nvn/vulkan/exec.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+stat_compiles                                # nvn/vulkan/exec.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+stat_counters_gpu                            # nvn/vulkan/exec.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+tjobs_head                                   # nvn/vulkan/exec.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+tjobs_lock                                   # nvn/vulkan/exec.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+vk_wait_seq.slice_ms                         # nvn/vulkan/exec.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+wait_tab                                     # nvn/vulkan/exec.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+wait_tab_lock                                # nvn/vulkan/exec.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+motion_fg_run.shot_at                        # nvn/vulkan/motion.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+g_build_ns                                   # nvn/vulkan/shaders.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+xrwarp_wanted.on                             # nvn/vulkan/xrwarp.c: renderer: a lock, a counter or a wait both threads use (nvnSyncWait waits on the GPU from the game thread), or a 16-byte neighbour of one
+save_editor_draw::count                      # ui/save_editor.mm: ui/save_editor.mm runs on the game thread only (not on the draw path)
+save_editor_frame::env_i_                    # ui/save_editor.mm: ui/save_editor.mm runs on the game thread only (not on the draw path)
+save_editor_frame::env_v_                    # ui/save_editor.mm: ui/save_editor.mm runs on the game thread only (not on the draw path)
+save_editor_frame::test_at                   # ui/save_editor.mm: ui/save_editor.mm runs on the game thread only (not on the draw path)
+shader_tour_tick::env_i_                     # ui/shader_tour.mm: ui/shader_tour.mm runs on the game thread only (not on the draw path)
+shader_tour_tick::per                        # ui/shader_tour.mm: ui/shader_tour.mm runs on the game thread only (not on the draw path)
+g_seen                                       # xr/camscan.c: xr/camscan.c runs on the game thread only (not on the draw path)
+GOV                                          # xr/xr.c: governor: the publishing thread
+frame_thread.sl                              # xr/xr.c: game-thread function static in xr/xr.c (not read by the draw path)
+g                                            # xr/xr.c: xr.c session state: the frame thread and atomics / mutexes
+g_arms_hidden_frame_n                        # xr/xr_body.c: draw path only (shares a 16-byte granule with a neighbour the game thread writes)
+xr_chase_riding.last_frame                   # xr/xr_chase.c: xr/xr_chase.c runs on the game thread only (not on the draw path)
+refl_camera.on                               # xr/xr_eye.c: env cache, set once on first use
+frame_update.f0                              # xr/xr_firstperson.c: camera hook only
+g_envset                                     # xr/xr_firstperson.c: env_init
+xr_fp_tick.dir                               # xr/xr_firstperson.c: xr_fp_tick (game thread) only
+g_applied                                    # xr/xr_fov.c: xr/xr_fov.c runs on the game thread only (not on the draw path)
+g_cam                                        # xr/xr_head.c: xr/xr_head.c runs on the game thread only (not on the draw path)
+g_cycle                                      # xr/xr_head.c: xr/xr_head.c runs on the game thread only (not on the draw path)
+rt_sshd_lookat.logged                        # xr/xr_head.c: xr/xr_head.c runs on the game thread only (not on the draw path)
+set_tick.a                                   # xr/xr_head.c: xr/xr_head.c runs on the game thread only (not on the draw path)
+xr_hudpanel_enabled.off_at                   # xr/xr_hudpanel.c: env cache
+find_manager.said                            # xr/xr_lock.c: log flag
+g_mgr                                        # xr/xr_lock.c: xr_lock_tick (game thread) only
+Drv                                          # xr/xr_quest_input.c: xr_quest_input: the frame thread
+Q                                            # xr/xr_quest_input.c: xr_quest_input: the frame thread
+xr_solid_reach.on                            # xr/xr_solid.c: xr/xr_solid.c runs on the game thread only (not on the draw path)
+fov_update.fh                                # xr/xr_stereo.c: head latch (game thread) only
+decide.ev_off                                # xr/xr_view.c: game-thread function static in xr/xr_view.c (not read by the draw path)
+g_cc                                         # xr/xr_view.c: camera cut detection: camera hook (game thread) only
+g_ev_name                                    # xr/xr_view.c: xr_view_update only
+g_scale                                      # xr/xr_view.c: atomic, set once
+shot_due                                     # xr/xr_view.c: xr_view_update only
+xr_view_first_person.fp_env                  # xr/xr_view.c: game-thread function static in xr/xr_view.c (not read by the draw path)
+xr_view_first_person.on_at                   # xr/xr_view.c: game-thread function static in xr/xr_view.c (not read by the draw path)
+xr_view_name.n                               # xr/xr_view.c: game-thread function static in xr/xr_view.c (not read by the draw path)
+xr_view_update.every                         # xr/xr_view.c: game-thread function static in xr/xr_view.c (not read by the draw path)
+xr_view_update.l_event                       # xr/xr_view.c: game-thread function static in xr/xr_view.c (not read by the draw path)
+xr_view_update.l_msg                         # xr/xr_view.c: game-thread function static in xr/xr_view.c (not read by the draw path)
+xr_view_update.shots_dir                     # xr/xr_view.c: game-thread function static in xr/xr_view.c (not read by the draw path)
+xr_view_update.st_frame                      # xr/xr_view.c: game-thread function static in xr/xr_view.c (not read by the draw path)
+# added from run j_chk2 (87b38aa: fake controllers, hands and forearms, walking, co-op loopback)
+Card                                         # xr/xr_quest_input.c: xr_quest_input: the frame thread
+HD                                           # xr/xr_firstperson.c: the controllers' hand poses: written by the XR frame thread under its seqlock, the draw path takes the newest on purpose (live sensor data, as before)
+autoload_frame.env_i_.14                     # hle/autoload.c: hle/autoload.c runs on the game thread only (not on the draw path)
+cheats_frame::env                            # ui/cheats.mm: ui/cheats.mm runs on the game thread only (not on the draw path)
+coop_sshd_frame.want_watch                   # coop/coop_sshd.c: coop/coop_sshd.c runs on the game thread only (not on the draw path)
+decide.talk_hold                             # xr/xr_view.c: xr_view_update only
+dump_sounds.left                             # hle/snd_mix.c: hle/snd_mix.c runs on the game thread only (not on the draw path)
+find_move_tick.f                             # hle/warp.c: hle/warp.c runs on the game thread only (not on the draw path)
+fov_update.mode                              # xr/xr_stereo.c: env, read once
+fov_update.on                                # xr/xr_stereo.c: head latch (game thread) only
+frame_once.csb_back                          # xr/xr.c: the frame thread
+free_cam_on                                  # hle/input.c: hle/input.c runs on the game thread only (not on the draw path)
+g_applied_frame                              # xr/xr_head.c: atomic, camera hook -> head latch, both on the game thread
+g_drop                                       # xr/xr_hudpanel.c: env / settings
+g_enabled                                    # xr/xr_view.c: env, read once
+g_first_person                               # xr/xr_view.c: env, read once
+g_ghost_item                                 # hle/pets.c: hle/pets.c runs on the game thread only (not on the draw path)
+g_hand                                       # hle/input.c: hle/input.c runs on the game thread only (not on the draw path)
+g_hand_grip                                  # xr/xr_firstperson.c: env, read once
+g_last_frame                                 # coop/coop_avatar.c: coop/coop_avatar.c runs on the game thread only (not on the draw path)
+g_log                                        # xr/xr_lock.c: REVIEW BY FILE CLASS ONLY: game-thread function static in xr/xr_lock.c
+g_log_left                                   # hle/snd_mix.c: hle/snd_mix.c runs on the game thread only (not on the draw path)
+g_logmax                                     # coop/coop_boss.c: coop/coop_boss.c runs on the game thread only (not on the draw path)
+g_lost_ns                                    # xr/xr_firstperson.c: atomic, XR frame thread: since when a controller is untracked (live sensor state)
+g_music_bits                                 # hle/snd_mix.c: hle/snd_mix.c runs on the game thread only (not on the draw path)
+g_net                                        # coop/coop_sshd.c: coop/coop_sshd.c runs on the game thread only (not on the draw path)
+g_next_cls                                   # coop/coop_pose.c: REVIEW BY FILE CLASS ONLY: game-thread function static in coop/coop_pose.c
+g_next_scan                                  # xr/xr_lock.c: REVIEW BY FILE CLASS ONLY: game-thread function static in xr/xr_lock.c
+g_off                                        # xr/xr_view.c: REVIEW BY FILE CLASS ONLY: game-thread function static in xr/xr_view.c
+g_pos_off                                    # coop/coop_sshd.c: coop/coop_sshd.c runs on the game thread only (not on the draw path)
+g_req                                        # xr/xr_fov.c: xr/xr_fov.c runs on the game thread only (not on the draw path)
+g_save_flat                                  # xr/xr_view.c: REVIEW BY FILE CLASS ONLY: game-thread function static in xr/xr_view.c
+g_shot_burst_tag                             # coop/coop_enemy.c: coop/coop_enemy.c runs on the game thread only (not on the draw path)
+g_used_frame                                 # coop/coop_pose.c: REVIEW BY FILE CLASS ONLY: game-thread function static in coop/coop_pose.c
+input_frame.buf                              # hle/input.c: hle/input.c runs on the game thread only (not on the draw path)
+input_frame.file_spec                        # hle/input.c: hle/input.c runs on the game thread only (not on the draw path)
+motion_test_tick.start                       # hle/input.c: hle/input.c runs on the game thread only (not on the draw path)
+next_impl.last_log                           # xr/xr_stereo.c: REVIEW BY FILE CLASS ONLY: game-thread function static in xr/xr_stereo.c
+rt_coop_avatar_tick.retry_ms                 # coop/coop_avatar.c: coop/coop_avatar.c runs on the game thread only (not on the draw path)
+rt_log_resname.on                            # hle/warp.c: hle/warp.c runs on the game thread only (not on the draw path)
+save_editor_frame::at                        # ui/save_editor.mm: ui/save_editor.mm runs on the game thread only (not on the draw path)
+save_editor_frame::watch                     # ui/save_editor.mm: ui/save_editor.mm runs on the game thread only (not on the draw path)
+saves_restore_section(float)::bk_at          # ui/saves_ui.mm: ui/saves_ui.mm runs on the game thread only (not on the draw path)
+self_on.frame                                # coop/zelda_skin.c: REVIEW BY FILE CLASS ONLY: game-thread function static in coop/zelda_skin.c
+shader_tour_tick::env_v_                     # ui/shader_tour.mm: ui/shader_tour.mm runs on the game thread only (not on the draw path)
+shot_state                                   # xr/xr_view.c: REVIEW BY FILE CLASS ONLY: game-thread function static in xr/xr_view.c
+sword_drawn_live.state                       # hle/sword_probe.c: REVIEW BY FILE CLASS ONLY: game-thread function static in hle/sword_probe.c
+sword_probe_tick.gme                         # hle/sword_probe.c: REVIEW BY FILE CLASS ONLY: game-thread function static in hle/sword_probe.c
+touch_buttons                                # hle/input.c: hle/input.c runs on the game thread only (not on the draw path)
+xr_ptr_on                                    # hle/input.c: hle/input.c runs on the game thread only (not on the draw path)
+xr_qin_frame.fr                              # xr/xr_quest_input.c: xr/xr_quest_input.c runs on the game thread only (not on the draw path)
+xr_view_first_person.off_at                  # xr/xr_view.c: REVIEW BY FILE CLASS ONLY: game-thread function static in xr/xr_view.c
+xr_view_res_scale.hi_until                   # xr/xr_view.c: REVIEW BY FILE CLASS ONLY: game-thread function static in xr/xr_view.c
+xr_view_update.ac                            # xr/xr_view.c: REVIEW BY FILE CLASS ONLY: game-thread function static in xr/xr_view.c
+xr_view_update.l_name                        # xr/xr_view.c: REVIEW BY FILE CLASS ONLY: game-thread function static in xr/xr_view.c
+xr_view_update.l_shop                        # xr/xr_view.c: REVIEW BY FILE CLASS ONLY: game-thread function static in xr/xr_view.c
+xr_view_update.shots_init                    # xr/xr_view.c: REVIEW BY FILE CLASS ONLY: game-thread function static in xr/xr_view.c
+xr_view_update.st_ns                         # xr/xr_view.c: REVIEW BY FILE CLASS ONLY: game-thread function static in xr/xr_view.c
+custom_tex_load.dump_dir                     # nvn/custom_tex.c: renderer: a lock, a counter or a wait both threads use, or a 16-byte neighbour of one
+dyn_ubo_on.v                                 # nvn/vulkan/exec.c: renderer: a lock, a counter or a wait both threads use, or a 16-byte neighbour of one
+kl_seen_cap                                  # nvn/vulkan/shader_prep.c: renderer: a lock, a counter or a wait both threads use, or a 16-byte neighbour of one
+next_debug_id                                # nvn/objects.c: renderer: a lock, a counter or a wait both threads use, or a 16-byte neighbour of one
+nvn_samplers_follow_aniso.applied            # nvn/objects.c: renderer: a lock, a counter or a wait both threads use, or a 16-byte neighbour of one
+on                                           # nvn/render_thread.c: renderer: a lock, a counter or a wait both threads use, or a 16-byte neighbour of one
+prof_up_ns                                   # nvn/vulkan/exec.c: renderer: a lock, a counter or a wait both threads use, or a 16-byte neighbour of one
+vc_list_epoch                                # nvn/vulkan/exec.c: renderer: a lock, a counter or a wait both threads use, or a 16-byte neighbour of one
+# added from run k_chk2 (2f2aec3)
+frame_once.first                             # xr/xr.c: the frame thread
+frame_thread.ql                              # xr/xr.c: the frame thread
+q_lock                                       # xr/xr.c: the queue lock (both threads, by design)
+g_gcpu                                       # xr/xr_firstperson.c: the camera hook's Cpu, game thread only
+wall_log.last                                # xr/xr_firstperson.c: camera hook log, game thread only
+g_on                                         # hle/combat_probe.c: game thread only (the name is shared with other files' g_on: look at the file the tool prints)
+diag_note.lcam                               # nvn/vulkan/vfx.c: NOT EXAMINED (the opt-in visual stack's diagnostics); the grade pass ran clean in check mode 1
+# added from run s_chk2 (033d143)
+ft_report.mx                                 # xr/xr.c: the frame thread's own timing statistics
+ft_report.since                              # xr/xr.c: the frame thread
+ft_report.sum                                # xr/xr.c: the frame thread
+sw_chain_views.swi                           # xr/xr.c: the frame thread
+g_cpu                                        # hle/combat_probe.c: game thread only
+peak_on.on                                   # hle/input.c: game thread only
+cq_offset                                    # nvn/vulkan/exec.c: under cq_lock (nvnSyncWait resolves counters from the game thread)
+cum_draws                                    # nvn/vulkan/exec.c: counters next to cum_wait
+cv_work                                      # nvn/render_thread.c: the queue's condition variable
+g_mv_stereo                                  # nvn/vulkan/device.c: set once at the first present (game half)
+jobs_head                                    # nvn/vulkan/exec.c: under jobs_lock (compile workers)
+kl_seen_n                                    # nvn/vulkan/shader_prep.c: the prewarm thread's
+prof_views_created                           # nvn/vulkan/exec.c: counter
+rthr_post.fb_mu                              # nvn/render_thread.c: a mutex
+rthr_stats.last_wait                         # nvn/render_thread.c: statistics
+stat_wait_ns                                 # nvn/vulkan/exec.c: counter
+tjobs_tail                                   # nvn/vulkan/exec.c: under tjobs_lock (translator thread)
+translate_lock                               # nvn/vulkan/exec.c: a mutex
+vkw_note.n                                   # nvn/vulkan/exec.c: log counter

@@ -1,0 +1,125 @@
+// Runtime-internal declarations.
+#pragma once
+#include <pthread.h>
+#include <stdbool.h>
+#include <stdio.h>
+
+#include "cpu.h"
+#include "platform.h"
+
+#if defined(__ANDROID__)
+#include <android/log.h>
+extern void plat_android_fatal(const char *msg);
+extern void plat_android_fatal_fmt(const char *fmt, ...);
+#define LOG(...) (fprintf(stderr, __VA_ARGS__), fflush(stderr), (void)__android_log_print(ANDROID_LOG_INFO, "SkyRecomp", __VA_ARGS__))
+#define FATAL(...) (fprintf(stderr, "FATAL: " __VA_ARGS__), fflush(stderr), (void)__android_log_print(ANDROID_LOG_FATAL, "SkyRecomp", "FATAL: " __VA_ARGS__), plat_android_fatal_fmt(__VA_ARGS__), rt_fatal_trace())
+#else
+#define LOG(...) fprintf(stderr, __VA_ARGS__)
+#define FATAL(...) (fprintf(stderr, "FATAL: " __VA_ARGS__), rt_fatal_trace())
+#endif
+
+// ---- address space layout (guest addresses == host addresses)
+// macOS reserves 0x2_0000_0000-0x70_0000_0000, and guest addresses must fit in 39 bits, so the
+// guest lives in a 12.5 GB window at 0x70_0000_0000 claimed at startup (see main.c).
+// Android (RT_DYN_BASE): the window starts wherever the app process has room, chosen at startup (plat_reserve_guest,
+// runtime/platform/linux.c; below 2^39, 4 GB aligned), because Android puts its libraries and heaps in the desktop's
+// range. Inside it the layout is the same: GUEST_ADDR(canonical address) is that address moved to the window. The game
+// code is generated with gen.py --dyn-base (it reads the window's start from skygame_gb: runtime/gamelib.c sets it).
+// Everything below is written with the canonical (desktop) values, so the desktop's constants are the same as ever.
+#if defined(__ANDROID__) && !defined(_WIN32)
+#define RT_DYN_BASE 1
+#endif
+#define GUEST_CANON  0x7000000000ull   // where the desktop's window starts (the game code's own addresses)
+#define GUEST_SPAN   0x0320000000ull   // the window's size (12.5 GB)
+#ifdef RT_DYN_BASE
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern uint64_t g_guest_lo;            // the window's start (0 until plat_reserve_guest has placed it)
+#ifdef __cplusplus
+}
+#endif
+#define GUEST_ADDR(a) (g_guest_lo + ((a) - GUEST_CANON))
+#else
+#define GUEST_ADDR(a) (a)
+#endif
+#define GUEST_LO     GUEST_ADDR(0x7000000000ull)
+#define GUEST_HI     GUEST_ADDR(0x7320000000ull)
+// The modules are where the Switch (and Ryujinx) load them: the Archipelago mod's code uses these addresses
+// directly, so they stay put. Packed one after another; the sdk's place is inferred (after subsdk8) and needs
+// checking in a running game (see tools/gen.py and the notes in docs/ for the layout).
+#define MAIN_BASE    GUEST_ADDR(0x7100004000ull)   // (the text: the module's offset 0)
+#define SUBSDK0_BASE GUEST_ADDR(0x712D037000ull)
+#define SUBSDK1_BASE GUEST_ADDR(0x712D9FF000ull)
+#define SUBSDK8_BASE GUEST_ADDR(0x712E0A5000ull)   // (only in the mods: the Archipelago mod's code)
+#define SDK_BASE     GUEST_ADDR(0x712E74B000ull)
+#define HLE_BASE     GUEST_ADDR(0x7080000000ull)   // fake addresses for host-implemented functions
+extern bool g_is_las;
+extern bool g_is_skyward;
+extern bool g_is_skyward_100;
+#define HLE_SIZE     0x0000100000ull
+#define TLS_BASE     GUEST_ADDR(0x7090000000ull)
+#define TLS_SIZE     0x0000100000ull
+#define HLE_HEAP     GUEST_ADDR(0x7092000000ull)   // guest-visible memory owned by host code
+#define HLE_HEAP_SIZE 0x000E000000ull
+#define ALIAS_BASE   GUEST_ADDR(0x7130000000ull)   // alias region (svcMapMemory targets): above the modules (they end at 0x712F47F000)
+#define ALIAS_SIZE   0x0100000000ull
+#define HEAP_BASE    GUEST_ADDR(0x7240000000ull)
+#define HEAP_MAX     0x00D0000000ull   // 3.25 GB
+
+// ---- loader.c
+typedef struct Module {
+    const char *name;
+    uint64_t base, size;
+    uint64_t text_off, text_size, ro_off, ro_size, data_off, data_size;
+    uint64_t dynamic, init, fini, init_array, init_array_sz, fini_array, fini_array_sz;
+    uint64_t symtab, strtab, nsyms;
+} Module;
+
+extern Module g_modules[5];
+extern int g_nmodules;
+void loader_load(const char *exefs_dir);  // (again after a reboot: modules are reloaded into wiped memory)
+uint64_t loader_find_symbol(const char *name);
+const char *loader_symbol_at(uint64_t addr, uint64_t *offset);
+
+// ---- dispatch.c
+typedef void (*HostFn)(Cpu *c);
+void dispatch_init(void);
+GuestFn dispatch_lookup(uint64_t addr);
+uint64_t hle_register(const char *name, HostFn fn);  // returns fake guest address
+HostFn hle_lookup_impl(const char *name);
+void hle_override(uint64_t guest_addr, HostFn fn, const char *name);
+void rt_fatal_trace(void) __attribute__((noreturn));
+void crash_handler_install(void);  // per thread (alternate signal stack)
+
+// ---- kernel.c
+typedef struct KThread KThread;
+void kernel_init(void);
+void kernel_stop_threads(void (*idle)(void));  // reboot: unwind every guest thread and join it (idle: called while waiting)
+void kernel_reset(void);                       // reboot: empty handle table, memory map, thread list
+KThread *kernel_create_main_thread(uint64_t entry, uint64_t stack_size, int prio);
+void kernel_run_main(KThread *t, uint64_t x0, uint64_t x1, uint64_t x2, uint64_t x3);
+uint32_t kernel_current_thread_handle(void);
+Cpu *kernel_current_cpu(void);
+
+// ---- ipc.c
+typedef struct Service Service;
+int ipc_handle_request(Cpu *c, uint32_t handle);
+uint32_t ipc_connect_named_port(const char *name);
+
+// ---- in-place reboot (main.c): switch seeds or go back to the start screen without leaving the process
+enum { RT_REBOOT_NONE, RT_REBOOT_GAME, RT_REBOOT_TITLE };  // GAME: boot again at once (new seed); TITLE: start screen
+void rt_restart_app(const char *env);  // the whole app again in a new process, with these KEY=value lines for that run (runtime/main.c)
+void rt_request_reboot(int kind);  // any thread; the window loop (ui_run) returns it and main() carries it out
+int rt_reboot_requested(void);
+extern volatile int g_rt_unwind;   // set while guest threads are being stopped (kernel.c)
+void rt_unwind_point(void);        // guest threads: unwind to thread_main if a reboot is stopping them
+
+// ---- ui (runtime/nvn/metal.m)
+int ui_run(void);  // window loop; returns the reboot kind requested (the window stays open)
+
+// ---- helpers
+void guest_call(Cpu *c, uint64_t addr);   // call guest function at addr (saves/restores x30)
+uint64_t guest_sym(const char *name);     // cached loader_find_symbol, fatal if missing
+void *hle_alloc(uint64_t size);           // zeroed guest-visible memory (never freed)
+extern const char *g_romfs_dir;

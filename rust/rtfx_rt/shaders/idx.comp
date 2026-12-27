@@ -1,0 +1,19 @@
+#version 460
+layout(local_size_x = 8, local_size_y = 8) in;
+layout(binding = 1, std430) readonly buffer Verts { vec4 v[]; } verts;
+layout(binding = 2, std430) writeonly buffer Idx { uint i[]; } idx;
+bool okEdge(vec3 a, vec3 b, float foot) { return !(any(isnan(a)) || any(isnan(b))) && length(a - b) < 6.0 * foot; }
+void main() {
+    ivec2 q = ivec2(gl_GlobalInvocationID.xy);
+    ivec2 nv = ivec2(pc.g.yz);
+    if (q.x >= nv.x - 1 || q.y >= nv.y - 1) return;
+    uint i00 = uint(q.y * nv.x + q.x), i10 = i00 + 1u, i01 = i00 + uint(nv.x), i11 = i01 + 1u;
+    vec3 p00 = verts.v[i00].xyz, p10 = verts.v[i10].xyz, p01 = verts.v[i01].xyz, p11 = verts.v[i11].xyz;
+    // a grid cell's world size at that distance: continuous surfaces stay within a few of them, silhouettes do not
+    float dist = length(p00);
+    float foot = pc.g.x * dist * 2.0 / pc.a.y * 0.8 + 0.02;
+    bool ok = okEdge(p00, p10, foot) && okEdge(p00, p01, foot) && okEdge(p10, p11, foot) && okEdge(p01, p11, foot) && okEdge(p10, p01, 1.5 * foot);
+    uint o = uint(q.y * (nv.x - 1) + q.x) * 6u;
+    if (ok) { idx.i[o] = i00; idx.i[o + 1] = i10; idx.i[o + 2] = i01; idx.i[o + 3] = i10; idx.i[o + 4] = i11; idx.i[o + 5] = i01; }
+    else { for (uint k = 0u; k < 6u; k++) idx.i[o + k] = i00; }
+}

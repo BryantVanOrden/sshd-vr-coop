@@ -1,0 +1,23 @@
+# Quest rewards that arrive as a STORY flag change but are not an item flag (so mirror_items.txt cannot see them).
+# When one of these story flags is set in MY game, the partner is granted the item once (the flag itself is shared, so the NPC will not give it a second time).
+# <story flag>  <item id>  [<count>]   # who / where / source
+# Flag numbers: "Story Flag #n" of zeldaret/ss include/d/flag/storyflag_map.h. Items: ITEM ids of include/d/a/d_a_itembase.h.
+# CONFIDENCE: flag meaning is the decomp comment; which item a flag hands out is from the quest text of the game. "check" = not yet seen in play.
+#
+# Gratitude Crystal side quests: 5 crystals each (ITEM_5_CRYSTALS = 35). The flag named "5 crystals collected" is set when the NPC hands them over.
+326  35   1   # Wyrna (Skyloft): 5 Gratitude Crystals (check)
+394  35   1   # Fledge: 5 Gratitude Crystals (check)
+482  35   1   # Owlan: 5 Gratitude Crystals (check)
+553  35   1   # Toilet Hand: 5 Gratitude Crystals (check)
+558  35   1   # Pipit: 5 Gratitude Crystals (check)
+575  35   1   # Pipit's Mom: 5 Gratitude Crystals (check)
+636  35   1   # Peatrice: 5 Gratitude Crystals (check)
+639  35   1   # Peater: 5 Gratitude Crystals (check)
+387  35   1   # Bertie: Rattle handed over -> 5 Gratitude Crystals (STORYFLAG_RATTLE_GIVEN, check)
+#
+# Single items handed out by an NPC (story flag = "obtained" mark in the decomp comment):
+35   153  1   # Potion Lady (Bertie) gives the first Bottle ("Get Potion Lady Bottle", check)
+289  116  1   # Owlan's wooden shield (check)
+512  125  1   # Hylian Shield from the Thunder Dragon (check)
+547  158  1   # Cawlin's Letter obtained (check)
+841  100  1   # Heart Medal on Hero Mode (check)

@@ -1,0 +1,15 @@
+[package]
+name = "rtfx_rt"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+ash = { version = "0.38", default-features = false, features = ["std"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+panic = "abort"

@@ -1,0 +1,20 @@
+[package]
+name = "texcomp"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Offline only: every dependency is taken from the local cargo registry (cargo build --offline).
+[workspace]
+
+[dependencies]
+intel_tex_2 = "=0.2.2"   # Intel ISPC texture compressor, prebuilt kernels (no ispc compiler needed)
+png = "=0.18.1"
+bcdec_rs = "=0.2.0"      # BC7 decode, only to measure the result
+zstd = "=0.14.3"         # only to report what zstd on top would save
+
+[build-dependencies]
+cc = "1"
+
+[profile.release]
+opt-level = 3

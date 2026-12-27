@@ -1,0 +1,12 @@
+# Scene flags that are single pickups (heart pieces, one-time rupee spots, treasure on the ground): per player.
+# <stage> <scene flag 0..127>   # what it is
+# The decomp has no per-stage table: these ids live in the stage data (object placement params) that dAcItem::create reads (d_a_item.cpp: getFromParams(0xA, 0xFF)),
+# and dAcItem::setSceneFlag() sets the same flag when the item is collected. So the runtime LEARNS pickups: a scene flag that goes 0 -> 1 in the same frame as
+# an item-flag or rupee change is treated as a pickup (per player, not sent). Ids confirmed in play are added here so they also hold before the first pickup.
+# Earth Temple key pieces (Eldin Volcano, Mogma soils that hold a KEY PIECE: `Soil` params1 & 0xf = 4; read from the stage files). The count of pieces is each
+# player's own: a soil one player digs must still be there for the other, or neither would reach five.
+F200 64
+F200 9
+F200 8
+F200 12
+F200 10

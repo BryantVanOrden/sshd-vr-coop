@@ -1,0 +1,32 @@
+# Textures where the packs' art is not what the game shows: big tiling ground / wall textures whose repaint reads as
+# repeating leaf strokes or photo grit (compared on screen and in texture sheets, docs/texture-packs.md). One per line: <mode> <name>
+#   faithful  ignore every pack, use the faithful upscale of the game's own texture (generated_v2/4k and 2k)
+#   original  no replacement at all (no decoded original to upscale from)
+faithful tex2d_ca999acef8098aba01cbb89c3af1bb3c_256x256x1_0x0.png
+faithful tex2d_f23ea1413c7c6d0573cd7372d204f8df_256x256x1_0x0.png
+faithful tex2d_28f7ebc05a58c464083df4f6ed904605_256x256x1_0x0.png
+faithful tex2d_8fb60a48a5c36dc9ce2410e09ba2f6e4_128x128x1_0x0.png
+faithful tex2d_98f1d462cd9994ee8b05ea33f946b882_256x256x1_0x0.png
+faithful tex2d_b1049f2b361308d1f45db41651404d3e_256x256x1_0x0.png
+faithful tex2d_4516f04e53055e866a6192af4ff329fc_256x256x1_0x0.png
+faithful tex2d_fcd5e7992ec6570d157ed405fa777a32_256x256x1_0x0.png
+faithful tex2d_2992c5813832810d89836ae2130dc658_128x64x1_0x0.png
+original tex2d_1b59cf2af2327ce5f43caaa2269a04fe_256x256x1_0x0.png
+# the same leaf strokes pasted into other sky-island and Faron ground / hedge textures (found by matching the stroke art)
+faithful tex2d_55f920600442f81f89ef77bd35af0325_64x64x1_0x0.png
+faithful tex2d_bb40c148090c476c2552de186ed74adc_256x256x1_0x0.png
+faithful tex2d_1310e2af3925aed69d4475ec933533d3_64x128x1_0x0.png
+faithful tex2d_c8fefd607fe5737ab3b7b1b107566e80_256x256x1_0x0.png
+faithful tex2d_0f8913f1563b0efb681145c1232d0250_1024x1024x1_0x0.png
+faithful tex2d_974a6a9cfdba2f2d33142e3003f5a60e_1024x1024x1_0x0.png
+faithful tex2d_1de3ecbccb30c6b595434d6ed9e55db8_1024x1024x1_0x0.png
+faithful tex2d_7dda43b419df1e4948bc0fc1e2b797f3_1024x1024x1_0x0.png
+faithful tex2d_0f7df1cee29b9781249e1e33b38ab469_256x256x1_0x0.png
+faithful tex2d_8ba185b9d14a3b118cca5529bf18380d_256x256x1_0x0.png
+faithful tex2d_a783e57d91d8e0d6fe74ee6ebf0ee655_1024x1024x1_0x0.png
+original tex2d_85dfc3498cd4f5c2a083f5455f4904fd_256x256x1_0x0.png
+original tex2d_30315842947f2a77ad4b83efa58472bb_256x256x1_0x0.png
+original tex2d_ee1bd1464ae00086802f61a410437dc7_256x256x1_0x0.png
+# The moon (512x512): Henriko's 4k pack (the same file is in the arkup pack) has a real photograph of the moon here; the game has no
+# decoded original to check it against (texmatch "no-original"), so it went in (the game's own moon is kept).
+faithful tex2d_325f80e9df304a2c28bce77a9f2c5847_512x512x1_0x0.png

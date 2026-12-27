@@ -1,0 +1,23 @@
+# Story flags that are PER PLAYER (never sent, never accepted): the "already bought" marks of one-time shop stock.
+# 849, 813, 814 are per player only with LARECOMP_COOP_SHARE_ITEMS=0; otherwise bought once, had by both, sold out for both (sshd_share.h).
+# Everything else in the story set is shared (one world). A shop item that is "sold out" because a shared flag says so would be gone for the partner.
+# <story flag>   # meaning
+849   # Bug Net Purchased (decomp: STORYFLAG_849). Each player can buy their own net; the net itself is an item flag (per player) anyway.
+#
+# The rest of Beedle's Air Shop stock (Adventure Pouch slots, Hylian-style shields, potions...) is sold out by the OWNED item (item flag / pouch), which is already per player.
+# More ids go here as they are seen in play: run with LARECOMP_COOP_FLAGS=log, buy the item, and look for the "story #n 0 -> 1 ... shared" line right after the purchase.
+58   # B-Wheel unlocked (STORYFLAG_B_WHEEL_UNLOCKED, "not slingshot"): the HUD wheel / ring tab of THIS player. It is set in each game by the first B-wheel item that player owns (own get or the mirrored grant, runtime/coop/coop_flags.c post_grant), so it is not shared.
+#
+# ---- Added from a comparison with other co-op projects' policy notes -------------------------------------------------------------------
+# Source of the comparison: the "Skyward Sword Together" prototype (EpicCargo, docs/world-sync.md + docs/story-sync-policy.tsv). That project has NO open licence,
+# so nothing of its files is copied here: only the per-flag DECISIONS (which flag is a personal receipt), which are facts about the game, with our own reasons.
+# Their model is per-player saves with a whitelist of shared flags (405 ids); ours is one shared world with a short blacklist of personal ones, so only their
+# "stays personal" decisions matter here. Where theirs differs on purpose: story #210 (Hylia's Silent Realm complete) is personal there because Sky Keep needs each
+# player's own trial; here the trial completes for the world (coop-story-design.md, Silent Realms) and the Stone of Trials is a mirrored key item, so #210 stays shared.
+# Their shared-flag list is NOT adopted: in a shared world everything not listed here is shared anyway.
+478   # Beedle: the cage "discount already used" mark (STORYFLAG 477 = cage handed over is shared, 478 = talked to him again). The discount applies to whoever buys, so each player keeps their own.
+813   # Beedle's Air Shop: one-time stock mark (heart piece, check in play). Same rule as the Bug Net (849): each player may buy their own, paid from the shared wallet.
+814   # Beedle's Air Shop: one-time stock mark (Life Medal, check in play). Same rule.
+395   # Parrow tried to give his bottle while MY pouch was full: a fact about one player's pouch, not the world. Shared, the partner's Parrow would offer the bottle later than it should (check).
+552   # Cawlin's Letter handed to the toilet ghost: which recipient THIS player's letter went to (the letter is in each pouch). The 5-crystal reward (553) stays shared + mirrored (reward_rules.txt). (check)
+555   # Cawlin's Letter handed to Karane: the other recipient, same reason. (check)
