@@ -1,5 +1,7 @@
 # Building for Android (arm64-v8a)
 
+*First time here? [From zero to playing](GETTING-STARTED.md) goes through everything step by step.*
+
 Two packages come out of one source tree and install side by side:
 
 | package | for |

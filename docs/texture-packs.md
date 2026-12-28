@@ -1,10 +1,12 @@
 # Optional texture packs and ReShade
 
+*Just want HD textures in your game? The short way is [step 6 of the start guide](GETTING-STARTED.md#6-add-hd-textures).*
+
 Vulkan builds can replace 2D game textures with PNG files using Ryujinx's `tex2d_<XXH3-128>_<width>x<height>x1_0x0.png` naming scheme. Keep the original filenames and put the texture directory in `mods/textures/`. Subdirectories are supported. A directory link avoids copying a large installed pack; `SKYRECOMP_TEXTURE_DIR` can override the directory for testing. Restart the game after changing packs.
 
 The renderer checks the original texture data, loads matching PNGs on demand, preserves the texture's color space and generates mipmaps. Unsupported textures, invalid PNGs and failed replacement allocations retain the original texture. Built-in button prompt edits take priority. The pack is not loaded into RAM all at once, but large replacements still use additional graphics and staging memory.
 
-The upstream Sky Recomp Windows visual release includes the [Henriko Magnifico Skyward Sword pack](https://www.henrikomagnifico.com/zelda-skyward-sword-4k), its shaders and presets as ordinary files. **This repository includes no texture pack**, and no pictures made from one or from the game.
+The upstream Sky Recomp Windows visual release includes the [Henriko Magnifico Skyward Sword pack](https://www.henrikomagnifico.com/zelda-skyward-sword-4k), its shaders and presets as ordinary files. **This repository includes no texture pack**. The pictures and the film in `docs/media/` only show what the packs look like in the game.
 
 In **ESC > Video**, **4K Textures** switches replacements on and off while playing. Already uploaded textures are refreshed even when the original game texture has not changed. The choice is saved in `skyrecomp.ini`.
 

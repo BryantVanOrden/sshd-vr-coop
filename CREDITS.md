@@ -35,7 +35,9 @@ The exact versions Sky Recomp's own releases use, with links to their source cod
 ## Not included, thanked all the same
 
 - HD textures by [Henriko Magnifico](https://www.henrikomagnifico.com/zelda-skyward-sword-4k) and the other pack authors named in [docs/texture-packs.md](docs/texture-packs.md). Get the packs from them; do not redistribute them.
-- Breeze TTS 2, the speech model of the voice tools: its weights and what they make are for research and non-commercial use only.
+- [Breeze TTS 2](https://huggingface.co/BreezeBlue/Breeze-TTS-2) by BreezeBlue, the speech model of the voice tools: its weights and what they make are for research and non-commercial use only.
+  The computer-made voices in the demo film `docs/media/ghirahim-coop.mp4` were made with it. The film is a free, non-commercial demonstration; please don't use it in anything that earns money.
+- The pictures and the film in `docs/media/` show Nintendo's game, partly with the texture packs above. They are not under this project's licence.
 
 ## The MIT licence, for all parts marked MIT above
 

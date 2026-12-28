@@ -1,5 +1,7 @@
 # Playing on a Quest 3 / 3S
 
+*First time here? [From zero to playing](../../docs/GETTING-STARTED.md) goes through everything step by step.*
+
 Skyward Sword HD in stereo VR on the headset itself: first person, the sword and shield in your hands, and two-player co-op.
 
 ## What you need

@@ -6,7 +6,7 @@ The words used here: **played** = people played it; **seen** = seen in the runni
 
 | Area | State |
 |---|---|
-| The game on a Quest 3 in VR, standalone | Played. About 57 to 60 fps in Skyloft and in fights on a Quest 3 |
+| The game on a Quest 3 / 3S in VR, standalone | Played on both. Quest 3: about 57 to 60 fps in Skyloft and in fights. Quest 3S: 60 fps in the measured scene, with 2,388 HD textures. Busy co-op scenes can dip to about 47 to 57 |
 | Co-op between two headsets (Quest 3 and 3S), hosting and joining from the start screen | Played |
 | First person with sword, shield and held items; aiming by pointing | Played |
 | Ladders, vines and ropes in first person, easier balance on ropes | Seen |

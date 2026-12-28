@@ -1,5 +1,7 @@
 # Building on Windows
 
+*First time here? [From zero to playing](GETTING-STARTED.md) goes through everything step by step.*
+
 You need about 40 GB of free disk space and about 20 GB of memory (RAM and page file together). Everything runs in **Git Bash**, in the repository folder.
 
 ## Install

@@ -1,5 +1,7 @@
 # Voice acting
 
+*First time here? [From zero to playing](../../docs/GETTING-STARTED.md) goes through everything step by step.*
+
 The game's spoken lines can be voiced by a local speech model. The clips are made on a PC ahead of time; the game (PC or headset) only plays them.
 
 **This repository contains no voice files, and none may be shared.** The clips are made from the game's own text, and the weights of the
