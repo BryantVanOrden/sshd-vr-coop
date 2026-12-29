@@ -13,9 +13,9 @@ An unofficial fan project that makes *The Legend of Zelda: Skyward Sword HD* run
 ![HD textures](https://img.shields.io/badge/HD_textures-supported-0969da)
 ![Voices](https://img.shields.io/badge/Voices-every_character-bf8700)
 
-<a href="docs/media/ghirahim-coop.mp4"><img src="docs/media/hero.webp" width="880" alt="Link and Zelda, two players, face Ghirahim together"></a>
+<a href="https://bryantvanorden.github.io/sshd-vr-coop/"><img src="docs/media/hero.webp" width="880" alt="Link and Zelda, two players, face Ghirahim together"></a>
 
-### [▶ Watch the film with sound](docs/media/ghirahim-coop.mp4)
+### [▶ Watch the film with sound](https://bryantvanorden.github.io/sshd-vr-coop/)
 
 *Two and a half minutes from the running game: two players as Link and Zelda, HD textures, and a Ghirahim who finally speaks.*<br>
 <sub>Recorded on PC in the normal, non-VR view. Voices are computer-made (Breeze TTS 2).</sub>
